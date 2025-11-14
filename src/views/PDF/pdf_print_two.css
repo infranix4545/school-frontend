@@ -1,0 +1,16 @@
+.print-component-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.print-component {
+  flex: 1;
+}
+
+.table-footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  margin-top: 40px;
+}

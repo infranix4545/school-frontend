@@ -1,0 +1,121 @@
+import React, { useEffect, useState } from "react";
+import {
+  Button,
+  Dialog,
+  FormContainer,
+  FormItem,
+  Select,
+  Input,
+  Table,
+  InputGroup,
+} from "components/ui";
+import useMediaQuery from "@mui/material/useMediaQuery";
+import Fees_Expetion_Table from "./Tables/Fees_Expetion_Table";
+import fee_exemption_pic from "../../../../../assets/ui/money withdrawal.png";
+import { get_st_exemptions_api } from "services/SchoolService";
+const { Tr, Th, Td, THead, TBody } = Table;
+const FeeExemptionPopup = (props) => {
+  const { widthPop, student_fee_details, student_profile, matches } = props;
+  const [dialogIsOpen, setIsOpen] = useState(false);
+  const [exemption_arr, setexemption_arr] = useState([]);
+  const [isCalled, setisCalled] = useState(false);
+
+  // const matches = useMediaQuery("(max-width:1023px)");
+  const openDialog = () => {
+    setIsOpen(true);
+    if (!isCalled) {
+      get_st_exemptions();
+    }
+  };
+
+  const get_st_exemptions = () => {
+    const class_id = student_profile?.class_id;
+    const p_id = student_profile?.p_id;
+    get_st_exemptions_api({ class_id, p_id })
+      .then((result) => {
+        if (result.data.length > 0) {
+          setisCalled(true);
+
+          setexemption_arr(result.data);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  const onDialogClose = (e) => {
+    console.log("onDialogClose", e);
+    setIsOpen(false);
+  };
+
+  const onDialogOk = (e) => {
+    console.log("onDialogOk", e);
+    setIsOpen(false);
+  };
+  useEffect(() => {
+    setisCalled(false);
+  }, [student_profile]);
+  return (
+    <div>
+      {/*<Button
+                disabled={student_profile.length == 0}
+                size="sm" variant="solid"
+                style={{ fontSize: "13px", width: widthPop }}
+            onClick={() => openDialog()}>FEE EXEMPTION</Button>*/}
+
+      <Button
+        disabled={student_profile.exempted == false}
+        onClick={() => openDialog()}
+        className={`mt-3 ${
+          matches ? "h-[70px] w-[100%]" : "h-[40px] w-[90px]"
+        }`}
+        style={{
+          // height: "70px",
+          alignItems: "center",
+          // width: "100%",
+          backgroundColor: "#5247E2",
+        }}
+      >
+        {matches && (
+          <div
+            style={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <img src={fee_exemption_pic} style={{ height: "24px" }} />
+          </div>
+        )}
+        <div
+          className="mt-1"
+          style={{
+            width: "100%",
+            fontSize: "10px",
+            color: "#fff",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          MY EXEMPTIONS
+        </div>
+      </Button>
+      <Dialog
+        isOpen={dialogIsOpen}
+        onClose={onDialogClose}
+        onRequestClose={onDialogClose}
+        width={650}
+      >
+        <h5 className="mb-4">Fee Exemption</h5>
+        <div>
+          <Fees_Expetion_Table exemption_arr={exemption_arr} />
+        </div>
+      </Dialog>
+    </div>
+  );
+};
+
+export default FeeExemptionPopup;

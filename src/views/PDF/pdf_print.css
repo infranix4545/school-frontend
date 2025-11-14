@@ -1,0 +1,150 @@
+/* 
+
+.print_container{
+  page-break-after: always;
+}
+@media print {
+  .print-page {
+    page-break-after: always;
+  }
+
+  .print-page:last-child {
+    page-break-after: auto;
+  }
+
+  .last-page {
+    position: relative;
+    min-height: 95vh;
+  }
+
+  .table-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: white;
+    padding: 10px 0;
+  }
+}
+table, tr, td, th {
+  page-break-inside: avoid !important;
+}
+table {
+  break-inside: avoid;
+  break-after: auto;
+}
+.report-table-wrapper {
+  page-break-inside: avoid !important;
+}
+@media print {
+  .footer {
+    position: fixed;
+    bottom: 0;
+  }
+}
+.footer {
+  position: absolute;
+  bottom: 0;
+} */
+
+
+
+.print-component {
+  display: table;
+
+  .table-footer>tr>td {
+    text-align: center;
+  }
+}
+
+@media print {
+  .print-page {
+    /* page-break-after: always; */
+    page-break-inside: avoid;
+  }
+  
+  /* thead { 
+    display: table-header-group;
+  }
+  tfoot { 
+    display: table-footer-group;  
+  } */
+  
+  .page-break {
+    page-break-before: always;
+  }
+
+  .print-header {
+    display: block;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+  
+  .print-page:first-child {
+    page-break-before: auto !important;
+  }
+
+  .print-page:last-child {
+    page-break-after: auto;
+  }
+
+  .last-page {
+    position: relative;
+    min-height: auto;
+  }
+
+  .table-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: white;
+    padding: 20px 0 10px;
+  }
+
+  .footer {
+    position: fixed;
+    bottom: 0;
+  }
+}
+
+/* table,
+tr,
+td,
+th {
+  page-break-inside: avoid !important;
+}
+
+table {
+  break-inside: avoid;
+  break-after: auto;
+} */
+
+.report-table-wrapper {
+  page-break-inside: avoid !important;
+}
+
+.dotted-line {
+  border: none;
+  height: 1px;
+  background-image: repeating-linear-gradient(to right,
+      black 0,
+      black 2px,
+      transparent 2px,
+      transparent 6px);
+}
+
+/* .print-component-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.print-component {
+  flex: 1;
+}
+
+.table-footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  margin-top: 40px;
+} */

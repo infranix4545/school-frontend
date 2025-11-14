@@ -1,0 +1,5 @@
+.custom-select-menu {
+    max-height: 200px; /* Adjust the height as needed */
+    overflow-y: auto;
+    cursor: pointer;
+  }

@@ -1,0 +1,1 @@
+export const Rupee_symbol = "₹";

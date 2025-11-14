@@ -1,0 +1,27 @@
+/* Style to make the dropdown appear like a box */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Style for the dropdown button */
+.dropdown button {
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* Style for the dropdown content */
+.dropdown-content {
+    /* display: none; */
+    position: absolute;
+    background-color: #f9f9f9;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+/* Style for the checkbox labels */
+.dropdown-content label {
+    display: block;
+    padding: 8px 12px;
+    cursor: pointer;
+}

@@ -1,0 +1,19 @@
+export const TOKEN_TYPE = 'Bearer '
+export const REQUEST_HEADER_AUTH_KEY = 'Authorization'
+// const LIVE = true
+ const LIVE = false            
+
+export const BASE_USED_URL = LIVE ? "https://schoolmantra.in:5500/v1/" : "http://192.168.29.136:5500/v1/"
+export const BASE_URL = BASE_USED_URL;
+// export const BASE_URL = 'http://35.159.9.64:5500/v1/';
+// export const REDIRECT_URL = BASE_URL;
+export const REDIRECT_URL = LIVE ? 'https://35.159.9.64/school_app' : 'http://localhost:3000/';
+export const IMG_PREFIX = 'files/Schools/'
+export const STU_IMG_PREFIX = 'files/'
+export const STU_DOC_IMG_PREFIX = 'Student_Documents/'
+export const STAFF_DOC_IMG_PREFIX = 'Staff/'
+export const SCHOOL_IMG_PREFIX = ''
+export const BANNER_IMG_PREFIX = 'Website/Banners/'
+export const ACADEMIC_IMG_PREFIX = 'Website/Academics/'
+export const FACILITIES_IMG_PREFIX = 'Website/Facilities/'
+export const NEWS_IMG_PREFIX = 'Website/News/'
